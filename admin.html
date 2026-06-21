@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบหลังบ้าน | จัดการคิวร้านกาแฟ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background-color: var(--primary);
+            color: var(--white);
+            font-weight: 500;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .status-booked { background-color: #FFF3E0; color: #E65100; }
+        .status-arrived { background-color: #E8F5E9; color: #2E7D32; }
+        .status-cancelled { background-color: #FFEBEE; color: #C62828; }
+        
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: var(--font-th);
+            font-size: 0.85rem;
+            margin-right: 5px;
+        }
+        .btn-checkin { background-color: #4CAF50; color: white; }
+        .btn-cancel { background-color: #f44336; color: white; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Brew <span>&</span> Brown - Admin Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="admin-container">
+            <h2>รายการจองโต๊ะ (คิวทั้งหมด)</h2>
+            <p>รายการคิวเรียงจากใหม่สุดไปเก่าสุด</p>
+            
+            <div id="loadingMsg">กำลังโหลดข้อมูล...</div>
+
+            <table id="bookingsTable" style="display:none;">
+                <thead>
+                    <tr>
+                        <th>วันที่จอง</th>
+                        <th>รอบเวลา</th>
+                        <th>ชื่อลูกค้า</th>
+                        <th>เบอร์โทร</th>
+                        <th>จำนวนคน</th>
+                        <th>หมายเหตุ</th>
+                        <th>สถานะ</th>
+                        <th>จัดการ</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingsBody">
+                    <!-- Data will be populated here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
